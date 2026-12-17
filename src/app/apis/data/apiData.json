@@ -5166,17 +5166,17 @@
     "driving-licence-verification": {
       "id": "driving-licence-verification",
       "meta": {
-        "title": "25. Driving Licence Verification",
+        "title": "25. Driving License Verification",
         "category": "KYC Verification",
         "breadcrumbs": [
           "KYC Verification",
-          "Driving Licence Verification"
+          "Driving License Verification"
         ]
       },
       "endpoint": {
         "method": "POST",
         "url": "https://uat.digitalrakshak.io/api/v1/retail/dl",
-        "description": "Verify a driving licence using licence number and date of birth; optionally request additional details."
+        "description": "Verify a driving license using license number and date of birth; optionally request additional details."
       },
       "headerParameters": [
         {
@@ -5203,7 +5203,7 @@
           "name": "dlNo",
           "type": "string",
           "required": true,
-          "description": "Driving Licence number",
+          "description": "Driving License number",
           "sample": "MH012013000XXXX"
         },
         {
@@ -5261,7 +5261,7 @@
         {
           "name": "result",
           "type": "object",
-          "description": "Driving licence details",
+          "description": "Driving license details",
           "children": [
             {
               "name": "issueDate",
@@ -5291,7 +5291,7 @@
             {
               "name": "dlNumber",
               "type": "string",
-              "description": "Licence number"
+              "description": "License number"
             },
             {
               "name": "validity",
@@ -5311,7 +5311,7 @@
             {
               "name": "status",
               "type": "string",
-              "description": "Licence status (Active)"
+              "description": "License status (Active)"
             }
           ]
         }
