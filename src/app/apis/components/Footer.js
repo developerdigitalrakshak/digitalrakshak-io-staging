@@ -221,18 +221,94 @@ export default function Footer() {
             </Link>
           </div>
 
-          {/* Compliance & Security Trust Card */}
-          <div className={styles.trustCard}>
-            <span className={styles.trustTitle}>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-              </svg>
-              Enterprise Security
-            </span>
-            <p className={styles.trustText}>
-              Bank-grade 256-bit encryption.<br />
-              RBI &amp; IT Act 2000 compliant.
+          {/* Built with Trust. Secured by Compliance. */}
+          <div className={styles.complianceSection}>
+            <p className={styles.complianceHeading}>
+              Built with Trust. Secured by Compliance.
             </p>
+            <div className={styles.complianceList}>
+              <div className={styles.complianceItem}>
+                <Image
+                  src="/images/iso-27001.svg"
+                  alt="ISO 27001"
+                  width={32}
+                  height={32}
+                  className={styles.complianceIcon}
+                />
+                <div className={styles.complianceText}>
+                  <p className={styles.complianceTitle}>ISO 27001</p>
+                  <p className={styles.complianceDesc}>Information Security Management</p>
+                </div>
+              </div>
+
+              <div className={styles.complianceItem}>
+                <svg viewBox="0 0 64 64" className={styles.complianceIcon} aria-label="SOC 2 Type II">
+                  <defs>
+                    <linearGradient id="footerSocGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="#60a5fa" />
+                      <stop offset="100%" stopColor="#2563eb" />
+                    </linearGradient>
+                  </defs>
+                  <circle cx="32" cy="32" r="29" fill="url(#footerSocGrad)" stroke="#93c5fd" strokeWidth="1.5" />
+                  <circle cx="32" cy="32" r="25" fill="none" stroke="rgba(255,255,255,0.28)" strokeWidth="1" />
+                  <text x="32" y="27" textAnchor="middle" fill="#ffffff" fontSize="10" fontWeight="700" fontFamily="sans-serif">AICPA</text>
+                  <line x1="16" y1="31.5" x2="48" y2="31.5" stroke="rgba(255,255,255,0.5)" strokeWidth="1" />
+                  <text x="32" y="42" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="800" fontFamily="sans-serif">SOC</text>
+                </svg>
+                <div className={styles.complianceText}>
+                  <p className={styles.complianceTitle}>SOC 2 Type II</p>
+                  <p className={styles.complianceDesc}>Security, Availability, Confidentiality</p>
+                </div>
+              </div>
+
+              <div className={styles.complianceItem}>
+                <svg viewBox="0 0 64 64" className={styles.complianceIcon} aria-label="GDPR">
+                  <circle cx="32" cy="32" r="29" fill="#1e3a8a" stroke="#3b82f6" strokeWidth="1.5" />
+                  <circle cx="53" cy="32" r="1.7" fill="#facc15" />
+                  <circle cx="50.1865" cy="42.5" r="1.7" fill="#facc15" />
+                  <circle cx="42.5" cy="50.1865" r="1.7" fill="#facc15" />
+                  <circle cx="32" cy="53" r="1.7" fill="#facc15" />
+                  <circle cx="21.5" cy="50.1865" r="1.7" fill="#facc15" />
+                  <circle cx="13.8135" cy="42.5" r="1.7" fill="#facc15" />
+                  <circle cx="11" cy="32" r="1.7" fill="#facc15" />
+                  <circle cx="13.8135" cy="21.5" r="1.7" fill="#facc15" />
+                  <circle cx="21.5" cy="13.8135" r="1.7" fill="#facc15" />
+                  <circle cx="32" cy="11" r="1.7" fill="#facc15" />
+                  <circle cx="42.5" cy="13.8135" r="1.7" fill="#facc15" />
+                  <circle cx="50.1865" cy="21.5" r="1.7" fill="#facc15" />
+                  <path d="M25 30v-3.5a7 7 0 0 1 14 0V30" fill="none" stroke="#ffffff" strokeWidth="2.5" strokeLinecap="round" />
+                  <rect x="22" y="30" width="20" height="14" rx="3" fill="#ffffff" />
+                  <circle cx="32" cy="36.5" r="2" fill="#1e3a8a" />
+                  <rect x="31" y="37.5" width="2" height="3.5" rx="1" fill="#1e3a8a" />
+                </svg>
+                <div className={styles.complianceText}>
+                  <p className={styles.complianceTitle}>GDPR</p>
+                  <p className={styles.complianceDesc}>Data Protection &amp; Privacy</p>
+                </div>
+              </div>
+
+              <div className={styles.complianceItem}>
+                <svg viewBox="0 0 64 64" className={styles.complianceIcon} aria-label="CCPA">
+                  <path d="M32 6L12 14v15c0 13.5 8.5 24.5 20 29 11.5-4.5 20-15.5 20-29V14L32 6z" fill="rgba(132, 204, 22, 0.14)" stroke="#84cc16" strokeWidth="2.5" strokeLinejoin="round" />
+                  <path d="M23 32l6 6 12-13" fill="none" stroke="#a3e635" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                <div className={styles.complianceText}>
+                  <p className={styles.complianceTitle}>CCPA</p>
+                  <p className={styles.complianceDesc}>Consumer Privacy Protection</p>
+                </div>
+              </div>
+
+              <div className={styles.complianceItem}>
+                <svg viewBox="0 0 64 64" className={styles.complianceIcon} aria-label="Data Security">
+                  <path d="M32 6L12 14v15c0 13.5 8.5 24.5 20 29 11.5-4.5 20-15.5 20-29V14L32 6z" fill="rgba(248, 113, 113, 0.14)" stroke="#f87171" strokeWidth="2.5" strokeLinejoin="round" />
+                  <path d="M23 32l6 6 12-13" fill="none" stroke="#fca5a5" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                <div className={styles.complianceText}>
+                  <p className={styles.complianceTitle}>Data Security</p>
+                  <p className={styles.complianceDesc}>Enterprise Grade Protection</p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>

@@ -480,11 +480,11 @@ function BusinessEntityForm({ countries, inquiryOptions, onSuccess, onToast }) {
           />
           <label htmlFor="bus-agreeToTerms" className={styles.checkboxLabel}>
             I consent to DigitalRakshak to process my data as per the{' '}
-            <Link href="/privacy-policy" target="_blank">
+            <Link href="/policies" target="_blank">
               Privacy Policy <ExternalLink size={12} />
             </Link>{' '}
             and{' '}
-            <Link href="/terms-and-conditions" target="_blank">
+            <Link href="/policies" target="_blank">
               Terms & Services <ExternalLink size={12} />
             </Link>
             . *
@@ -843,11 +843,11 @@ function ProfessionalForm({ countries, inquiryOptions, onSuccess, onToast }) {
           />
           <label htmlFor="prof-agreeToTerms" className={styles.checkboxLabel}>
             I consent to DigitalRakshak to process my data as per the{' '}
-            <Link href="/privacy-policy" target="_blank">
+            <Link href="/policies" target="_blank">
               Privacy Policy <ExternalLink size={12} />
             </Link>{' '}
             and{' '}
-            <Link href="/terms-and-conditions" target="_blank">
+            <Link href="/policies" target="_blank">
               Terms & Services <ExternalLink size={12} />
             </Link>
             . *
@@ -1093,34 +1093,6 @@ export default function RegisterModal({ isOpen, onClose }) {
                     </div>
                   );
                 })}
-                <p className={styles.trustedText} >
-                  Trusted by over <span className={styles.gradientText} >1,000+</span> companies of all sizes
-                </p>
-              </div>
-
-              {/* Customer Testimonial Card */}
-              <div className={styles.testimonialCard}>
-                <div className={styles.testimonialContent}>
-                  {/* <div className={styles.shieldIconWrapper}>
-                    <Shield size={22} />
-                  </div> */}
-                  <div className={styles.testimonialBody}>
-                    <blockquote className={styles.quoteText}>
-                      &ldquo;We take immense satisfaction in our ability to achieve a 5-minute end-to-end target
-                      TAT for security assessments, and DigitalRakshak continues to be a pivotal partner in
-                      this endeavour.&rdquo;
-                    </blockquote>
-                    <div className={styles.authorRow}>
-                      <div className={styles.authorAvatar}>
-                        <Users size={18} />
-                      </div>
-                      <div className={styles.authorInfo}>
-                        <span className={styles.authorName}>Abhishek Sharma</span>
-                        <span className={styles.authorRole}>CDO at L&T Finance</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
               </div>
             </div>
 
