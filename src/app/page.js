@@ -5,46 +5,12 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { useRegisterModal } from '@/context/RegisterModalContext';
 import ParticleBackground from './apis/components/ParticleBackground';
 import GstNavbar from './apis/components/GstNavbar';
 import Footer from './apis/components/Footer';
+import { trustPoints, TrustIcon } from './components/trustPoints';
 import styles from './page.module.scss';
-
-// ── Animated Counter Hook ──
-function useCountUp(target, duration = 2000, startOnView = true) {
-  const [count, setCount] = useState(0);
-  const ref = useRef(null);
-  const started = useRef(false);
-
-  useEffect(() => {
-    if (!startOnView) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !started.current) {
-          started.current = true;
-          let start = 0;
-          const step = target / (duration / 16);
-          const timer = setInterval(() => {
-            start += step;
-            if (start >= target) {
-              setCount(target);
-              clearInterval(timer);
-            } else {
-              setCount(Math.floor(start));
-            }
-          }, 16);
-        }
-      },
-      { threshold: 0.3 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, [target, duration, startOnView]);
-
-  return { count, ref };
-}
 
 // ── Scroll Reveal Hook ──
 function useScrollReveal() {
@@ -129,10 +95,6 @@ export default function HomePage() {
   }, []);
 
   // Stats Counters
-  const stat1 = useCountUp(500, 2200);
-  const stat2 = useCountUp(99, 2000);
-  const stat3 = useCountUp(50, 1800);
-  const stat4 = useCountUp(10, 1600);
 
   const section2 = useScrollReveal();
   const section3 = useScrollReveal();
@@ -199,17 +161,17 @@ export default function HomePage() {
             <div className={styles.trustRow}>
               <div className={styles.trustItem}>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="20 6 9 17 4 12" /></svg>
-                <span>SOC-2 Certified</span>
+                <span>Consent-Based Checks</span>
               </div>
               <div className={styles.trustDivider} />
               <div className={styles.trustItem}>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="20 6 9 17 4 12" /></svg>
-                <span>99.99% SLA Uptime</span>
+                <span>Encrypted in Transit</span>
               </div>
               <div className={styles.trustDivider} />
               <div className={styles.trustItem}>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="20 6 9 17 4 12" /></svg>
-                <span>Sub-10ms Latency</span>
+                <span>One REST API</span>
               </div>
             </div>
           </div>
@@ -257,21 +219,21 @@ export default function HomePage() {
         ═══════════════════════════════════════════════ */}
         <section className={styles.statsSection}>
           <div className={styles.statsGrid}>
-            <div className={styles.statItem} ref={stat1.ref}>
-              <span className={styles.statNumber}>{stat1.count}M+</span>
-              <span className={styles.statLabel}>API Calls Processed</span>
+            <div className={styles.statItem}>
+              <span className={styles.statNumber}>REST</span>
+              <span className={styles.statLabel}>One Style for Every API</span>
             </div>
-            <div className={styles.statItem} ref={stat2.ref}>
-              <span className={styles.statNumber}>{stat2.count}.99%</span>
-              <span className={styles.statLabel}>Service Availability</span>
+            <div className={styles.statItem}>
+              <span className={styles.statNumber}>JSON</span>
+              <span className={styles.statLabel}>Requests and Responses</span>
             </div>
-            <div className={styles.statItem} ref={stat3.ref}>
-              <span className={styles.statNumber}>{stat3.count}+</span>
-              <span className={styles.statLabel}>Building Block APIs</span>
+            <div className={styles.statItem}>
+              <span className={styles.statNumber}>OAuth 2.0</span>
+              <span className={styles.statLabel}>Access Tokens That Expire</span>
             </div>
-            <div className={styles.statItem} ref={stat4.ref}>
-              <span className={styles.statNumber}>&lt;{stat4.count}ms</span>
-              <span className={styles.statLabel}>Average API Response</span>
+            <div className={styles.statItem}>
+              <span className={styles.statNumber}>HTTPS</span>
+              <span className={styles.statLabel}>On Every API Call</span>
             </div>
           </div>
         </section>
@@ -362,13 +324,13 @@ export default function HomePage() {
             <FeatureCard
               icon="🌐"
               title="Enterprise Scalability"
-              description="Built to handle spikes of up to 100,000 requests per second with distributed edge caching and automated failover."
+              description="Add more checks and more requests as you grow, with the same requests and the same response format."
               delay={0}
             />
             <FeatureCard
               icon="🛡️"
-              title="End-to-End Compliance"
-              description="Fully aligned with RBI, IT Act, and CERT-IN guidelines. Bank-grade 256-bit AES encryption at rest and in transit."
+              title="Security by Design"
+              description="Encrypted connections, access keys with limited rights and consent before a check on a person."
               delay={150}
             />
             <FeatureCard
@@ -464,156 +426,31 @@ export default function HomePage() {
         </section>
 
         {/* ═══════════════════════════════════════════════
-            SECTION 7: BUILT WITH TRUST. SECURED BY COMPLIANCE.
+            SECTION 7: BUILT WITH TRUST. SECURED BY DESIGN.
         ═══════════════════════════════════════════════ */}
         <section className={styles.complianceSection}>
           <div className={styles.complianceCard}>
             <div className={styles.complianceHeader}>
               <div className={styles.complianceLineLeft} />
               <h2 className={styles.complianceTitle}>
-                Built with Trust. Secured by Compliance.
+                Built with Trust. Secured by Design.
               </h2>
               <div className={styles.complianceLineRight} />
             </div>
 
             <div className={styles.complianceGrid}>
-              <div className={styles.complianceItem}>
-                <div className={styles.complianceIconWrap}>
-                  <Image
-                    src="/images/iso-27001.svg"
-                    alt="ISO 27001"
-                    width={96}
-                    height={96}
-                    className={styles.complianceImg}
-                  />
+              {trustPoints.map((point, index) => (
+                <div
+                  key={point.title}
+                  className={`${styles.complianceItem}${index === trustPoints.length - 1 ? ` ${styles.complianceItemLast}` : ''}`}
+                >
+                  <div className={styles.complianceIconWrap}>
+                    <TrustIcon point={point} className={styles.complianceSvg} />
+                  </div>
+                  <h3 className={styles.complianceItemTitle}>{point.title}</h3>
+                  <p className={styles.complianceItemDesc}>{point.text}</p>
                 </div>
-                <h3 className={styles.complianceItemTitle}>ISO 27001</h3>
-                <p className={styles.complianceItemDesc}>
-                  Information Security Management
-                </p>
-              </div>
-
-              <div className={styles.complianceItem}>
-                <div className={styles.complianceIconWrap}>
-                  <svg
-                    viewBox="0 0 64 64"
-                    className={styles.complianceSvg}
-                    aria-label="SOC 2 Type II"
-                  >
-                    <defs>
-                      <linearGradient id="socGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stopColor="#60a5fa" />
-                        <stop offset="100%" stopColor="#2563eb" />
-                      </linearGradient>
-                    </defs>
-                    <circle cx="32" cy="32" r="29" fill="url(#socGrad)" stroke="#93c5fd" strokeWidth="1.5" />
-                    <circle cx="32" cy="32" r="25" fill="none" stroke="rgba(255,255,255,0.28)" strokeWidth="1" />
-                    <text x="32" y="27" textAnchor="middle" fill="#ffffff" fontSize="10" fontWeight="700" fontFamily="sans-serif">
-                      AICPA
-                    </text>
-                    <line x1="16" y1="31.5" x2="48" y2="31.5" stroke="rgba(255,255,255,0.5)" strokeWidth="1" />
-                    <text x="32" y="42" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="800" fontFamily="sans-serif">
-                      SOC
-                    </text>
-                  </svg>
-                </div>
-                <h3 className={styles.complianceItemTitle}>SOC 2 Type II</h3>
-                <p className={styles.complianceItemDesc}>
-                  Security, Availability, Confidentiality
-                </p>
-              </div>
-
-              <div className={styles.complianceItem}>
-                <div className={styles.complianceIconWrap}>
-                  <svg
-                    viewBox="0 0 64 64"
-                    className={styles.complianceSvg}
-                    aria-label="GDPR"
-                  >
-                    <circle cx="32" cy="32" r="29" fill="#1e3a8a" stroke="#3b82f6" strokeWidth="1.5" />
-                    <circle cx="53" cy="32" r="1.7" fill="#facc15" />
-                    <circle cx="50.1865" cy="42.5" r="1.7" fill="#facc15" />
-                    <circle cx="42.5" cy="50.1865" r="1.7" fill="#facc15" />
-                    <circle cx="32" cy="53" r="1.7" fill="#facc15" />
-                    <circle cx="21.5" cy="50.1865" r="1.7" fill="#facc15" />
-                    <circle cx="13.8135" cy="42.5" r="1.7" fill="#facc15" />
-                    <circle cx="11" cy="32" r="1.7" fill="#facc15" />
-                    <circle cx="13.8135" cy="21.5" r="1.7" fill="#facc15" />
-                    <circle cx="21.5" cy="13.8135" r="1.7" fill="#facc15" />
-                    <circle cx="32" cy="11" r="1.7" fill="#facc15" />
-                    <circle cx="42.5" cy="13.8135" r="1.7" fill="#facc15" />
-                    <circle cx="50.1865" cy="21.5" r="1.7" fill="#facc15" />
-                    <path d="M25 30v-3.5a7 7 0 0 1 14 0V30" fill="none" stroke="#ffffff" strokeWidth="2.5" strokeLinecap="round" />
-                    <rect x="22" y="30" width="20" height="14" rx="3" fill="#ffffff" />
-                    <circle cx="32" cy="36.5" r="2" fill="#1e3a8a" />
-                    <rect x="31" y="37.5" width="2" height="3.5" rx="1" fill="#1e3a8a" />
-                  </svg>
-                </div>
-                <h3 className={styles.complianceItemTitle}>GDPR</h3>
-                <p className={styles.complianceItemDesc}>
-                  Data Protection &amp; Privacy
-                </p>
-              </div>
-
-              <div className={styles.complianceItem}>
-                <div className={styles.complianceIconWrap}>
-                  <svg
-                    viewBox="0 0 64 64"
-                    className={styles.complianceSvg}
-                    aria-label="CCPA"
-                  >
-                    <path
-                      d="M32 6L12 14v15c0 13.5 8.5 24.5 20 29 11.5-4.5 20-15.5 20-29V14L32 6z"
-                      fill="rgba(132, 204, 22, 0.12)"
-                      stroke="#84cc16"
-                      strokeWidth="2.5"
-                      strokeLinejoin="round"
-                    />
-                    <path
-                      d="M23 32l6 6 12-13"
-                      fill="none"
-                      stroke="#a3e635"
-                      strokeWidth="3.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </div>
-                <h3 className={styles.complianceItemTitle}>CCPA</h3>
-                <p className={styles.complianceItemDesc}>
-                  Consumer Privacy Protection
-                </p>
-              </div>
-
-              <div className={`${styles.complianceItem} ${styles.complianceItemLast}`}>
-                <div className={styles.complianceIconWrap}>
-                  <svg
-                    viewBox="0 0 64 64"
-                    className={styles.complianceSvg}
-                    aria-label="Data Security"
-                  >
-                    <path
-                      d="M32 6L12 14v15c0 13.5 8.5 24.5 20 29 11.5-4.5 20-15.5 20-29V14L32 6z"
-                      fill="rgba(248, 113, 113, 0.12)"
-                      stroke="#f87171"
-                      strokeWidth="2.5"
-                      strokeLinejoin="round"
-                    />
-                    <path
-                      d="M23 32l6 6 12-13"
-                      fill="none"
-                      stroke="#fca5a5"
-                      strokeWidth="3.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </div>
-                <h3 className={styles.complianceItemTitle}>Data Security</h3>
-                <p className={styles.complianceItemDesc}>
-                  Enterprise Grade Protection
-                </p>
-              </div>
+              ))}
             </div>
           </div>
         </section>

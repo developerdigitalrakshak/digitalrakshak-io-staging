@@ -17,6 +17,8 @@ const geistMono = Geist_Mono({
 export const metadata = {
   title: "DigitalRakshak APIs",
   description: "DigitalRakshak Verification Infrastructure and APIs",
+  // Staging site: search engines are kept out unless SITE_INDEXABLE=true when the site is built
+  robots: process.env.SITE_INDEXABLE === 'true' ? { index: true, follow: true } : { index: false, follow: false },
   icons: {
     icon: "/images/logo.png",
     shortcut: "/images/logo.png",

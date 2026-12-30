@@ -4,7 +4,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import * as z from 'zod';
+import { z } from '@/lib/zod';
 import { useDispatch, useSelector } from 'react-redux';
 import {
   ArrowRight,
@@ -1037,11 +1037,11 @@ export default function RegisterModal({ isOpen, onClose }) {
     },
     {
       icon: CheckCircle,
-      text: 'Gain access to over 100+ verification APIs to streamline your KYC/KYB processes effortlessly.',
+      text: 'Choose from the verification APIs in the catalogue to streamline your KYC/KYB processes effortlessly.',
     },
     {
       icon: CheckCircle,
-      text: 'Enjoy seamless integration with developer-friendly documentation and 24/7 expert support.',
+      text: 'Enjoy seamless integration with developer-friendly documentation and help from our support team.',
     },
   ];
 
