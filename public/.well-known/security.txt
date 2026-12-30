@@ -1,0 +1,6 @@
+# Report a security problem in this website or the API platform.
+# Please read the policy first: it lists what may be tested and how we answer.
+Contact: mailto:support@digitalrakshak.com
+Policy: https://www.digitalrakshak.com/responsible-disclosure
+Expires: 2027-11-30T18:30:00.000Z
+Preferred-Languages: en
