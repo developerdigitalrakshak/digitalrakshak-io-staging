@@ -1,16 +1,12 @@
 import BaseApiService from '../base/BaseApiService';
-import { apiConfig } from '@/config/apiConfig';
-
 
 export class TokenApiService extends BaseApiService {
   /**
    * Generate Access Token (OAuth 2.0 Client Credentials)
    * POST /v1/oauth/token
-   * @param {Object} options Optional custom secret or parameters
+   * @param {Object} options authorization: the header typed by the visitor, grantType
    */
   async generateToken(options = {}) {
-    const apiSecret = options.apiSecret || apiConfig.apiSecret;
-    
     // Using URLSearchParams for application/x-www-form-urlencoded payload
     const payload = new URLSearchParams();
     payload.append('grant_type', options.grantType || 'client_credentials');
@@ -19,8 +15,8 @@ export class TokenApiService extends BaseApiService {
       'Content-Type': 'application/x-www-form-urlencoded',
     };
 
-    if (apiSecret) {
-      headers.Authorization = `Bearer ${apiSecret}`;
+    if (options.authorization) {
+      headers.Authorization = options.authorization;
     }
 
     const response = await this.post('/v1/oauth/token', payload.toString(), {

@@ -78,7 +78,7 @@ export class DigitalRakshakApiService extends BaseApiService {
    * GET /api/v1/front/countries
    */
   async getCountries(headers = {}) {
-    return await this.get('/api/v1/front/countries', { headers });
+    return await this.get('/api/countries', { headers, baseURL: '' });
   }
 
   /**
@@ -86,7 +86,7 @@ export class DigitalRakshakApiService extends BaseApiService {
    * GET /api/v1/front/inquiry-options
    */
   async getInquiryOptions(headers = {}) {
-    return await this.get('/api/v1/front/inquiry-options', { headers });
+    return await this.get('/api/inquiry-options', { headers, baseURL: '' });
   }
 
   /**
@@ -94,7 +94,7 @@ export class DigitalRakshakApiService extends BaseApiService {
    * POST /api/v1/front/inquiries
    */
   async createInquiry(data, headers = {}) {
-    return await this.post('/api/v1/front/inquiries', data, { headers });
+    return await this.post('/api/inquiries', data, { headers, baseURL: '' });
   }
 }
 

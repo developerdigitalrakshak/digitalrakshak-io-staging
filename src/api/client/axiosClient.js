@@ -8,53 +8,15 @@ const axiosClient = axios.create();
 // Validate and apply configuration at the exact moment an API call is made
 axiosClient.interceptors.request.use(
   (config) => {
-    // Set base URL from apiConfig
-    if (apiConfig.baseUrl) {
-      config.baseURL = apiConfig.baseUrl;
-    }
+    // Front API calls set their own base URL, because they go through this site's server
+    if (config.baseURL === undefined) config.baseURL = apiConfig.baseUrl;
+    config.timeout ||= apiConfig.timeout;
 
-    if (apiConfig.timeout && !config.timeout) {
-      config.timeout = apiConfig.timeout;
-    }
-
-    if (apiConfig.headers) {
-      config.headers = { ...apiConfig.headers, ...config.headers };
-    }
-
-    const isTokenEndpoint = config.url && config.url.includes('/v1/oauth/token');
-
-    if (isTokenEndpoint) {
-      if (!config.headers.Authorization && apiConfig.apiSecret) {
-        config.headers.Authorization = `Bearer ${apiConfig.apiSecret}`;
-      }
-    } else {
-      if (typeof window !== 'undefined') {
-        const token = localStorage.getItem('token') || localStorage.getItem('access_token');
-        if (token && !config.headers.Authorization) {
-          config.headers.Authorization = `Bearer ${token}`;
-        }
-      }
-      if (!config.headers.apikey && apiConfig.apiKey) {
-        config.headers.apikey = apiConfig.apiKey;
-      }
-    }
-
-    // Attach X-API-TOKEN for Front and general API endpoints if not already provided
-    const existingToken =
-      config.headers['X-API-TOKEN'] ||
-      (typeof config.headers.get === 'function' ? config.headers.get('X-API-TOKEN') : null);
-
-    const frontApiToken =
-      existingToken ||
-      (typeof window !== 'undefined' ? localStorage.getItem('api_token') : null) ||
-      apiConfig.apiToken;
-
-    if (frontApiToken) {
-      if (typeof config.headers.set === 'function') {
-        config.headers.set('X-API-TOKEN', frontApiToken);
-      } else {
-        config.headers['X-API-TOKEN'] = frontApiToken;
-      }
+    // A signed-in visitor's own access token. This site's credentials are never sent from the browser.
+    const isTokenEndpoint = config.url?.includes('/v1/oauth/token');
+    if (!isTokenEndpoint && config.baseURL && typeof window !== 'undefined') {
+      const token = localStorage.getItem('token') || localStorage.getItem('access_token');
+      if (token && !config.headers.Authorization) config.headers.Authorization = `Bearer ${token}`;
     }
 
     config.headers['X-Request-Timestamp'] = new Date().toISOString();

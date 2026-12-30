@@ -2,7 +2,7 @@ import BaseApiService from '../base/BaseApiService';
 
 /**
  * FrontApiService
- * Integrates DigitalRakshak Front APIs:
+ * Calls this site's own routes in src/app/api, which add the token on the server and pass the request to:
  * 1. Countries List: GET /api/v1/front/countries
  * 2. Inquiry Option List: GET /api/v1/front/inquiry-options
  * 3. Add Inquiry: POST /api/v1/front/inquiries
@@ -16,7 +16,7 @@ export class FrontApiService extends BaseApiService {
    * @returns {Promise<Object>} API response with active countries array in data
    */
   async getCountries(config = {}) {
-    return await this.get('/api/v1/front/countries', config);
+    return await this.get('/api/countries', { ...config, baseURL: '' });
   }
 
   /**
@@ -27,7 +27,7 @@ export class FrontApiService extends BaseApiService {
    * @returns {Promise<Object>} API response with inquiry options array in data
    */
   async getInquiryOptions(config = {}) {
-    return await this.get('/api/v1/front/inquiry-options', config);
+    return await this.get('/api/inquiry-options', { ...config, baseURL: '' });
   }
 
   /**
@@ -50,7 +50,7 @@ export class FrontApiService extends BaseApiService {
    * @returns {Promise<Object>} API response with created inquiry object in data
    */
   async createInquiry(payload, config = {}) {
-    return await this.post('/api/v1/front/inquiries', payload, config);
+    return await this.post('/api/inquiries', payload, { ...config, baseURL: '' });
   }
 }
 

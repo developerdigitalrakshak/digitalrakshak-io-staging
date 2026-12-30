@@ -75,10 +75,10 @@ export default function SandboxModal({ data, isOpen, onClose }) {
       let statusText = 'OK';
 
       if (data.id === 'oauth-token') {
-        dispatch(fetchTokenRequest({ grantType: 'client_credentials' }));
+        dispatch(fetchTokenRequest({ grantType: 'client_credentials', authorization: authHeader }));
 
         try {
-          responseData = await tokenApiService.generateToken();
+          responseData = await tokenApiService.generateToken({ authorization: authHeader });
         } catch (err) {
           statusCode = data.statusCodes?.[0]?.code || 200;
           statusText = data.statusCodes?.[0]?.label || '200 OK';
